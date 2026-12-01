@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Gilles\\source\\repos\\POO\\Exercices\\ConsoleApp1\\Exercices.csproj": {}
+    "C:\\Users\\Gilles\\RiderProjects\\POO\\Exercices\\ConsoleApp1\\Exercices.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Gilles\\source\\repos\\POO\\Exercices\\ConsoleApp1\\Exercices.csproj": {
+    "C:\\Users\\Gilles\\RiderProjects\\POO\\Exercices\\ConsoleApp1\\Exercices.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Gilles\\source\\repos\\POO\\Exercices\\ConsoleApp1\\Exercices.csproj",
+        "projectUniqueName": "C:\\Users\\Gilles\\RiderProjects\\POO\\Exercices\\ConsoleApp1\\Exercices.csproj",
         "projectName": "Exercices",
-        "projectPath": "C:\\Users\\Gilles\\source\\repos\\POO\\Exercices\\ConsoleApp1\\Exercices.csproj",
+        "projectPath": "C:\\Users\\Gilles\\RiderProjects\\POO\\Exercices\\ConsoleApp1\\Exercices.csproj",
         "packagesPath": "C:\\Users\\Gilles\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Gilles\\source\\repos\\POO\\Exercices\\ConsoleApp1\\obj\\",
+        "outputPath": "C:\\Users\\Gilles\\RiderProjects\\POO\\Exercices\\ConsoleApp1\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Gilles\\AppData\\Roaming\\NuGet\\NuGet.Config",
