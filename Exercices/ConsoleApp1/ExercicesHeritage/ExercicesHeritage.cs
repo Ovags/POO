@@ -79,14 +79,9 @@ namespace Exercices.ExercicesHeritage
         }
     }
 
-    public class Etudiant : Personne
+    public class Etudiant(string nom, string prénom, string matricule) : Personne(nom, prénom)
     {
-        public string Matricule { get; init; }
-
-        public Etudiant(string nom, string prénom, string matricule) : base(nom, prénom)
-        {
-            Matricule = matricule;
-        }
+        private string Matricule { get; init; } = matricule;
 
         public override string ToString()
         {
@@ -113,16 +108,10 @@ namespace Exercices.ExercicesHeritage
         ● Il faut pouvoir modifier la quantité en stock d’un produit
         ● Chaque produit doit pouvoir afficher le détail de ses informations.
     */
-    public class Produit
+    public class Produit(string nom, decimal prix)
     {
-        public string Nom { get; init; }
-        public decimal Prix { get; init; }
-
-        public Produit(string nom, decimal prix)
-        {
-            Nom = nom;
-            Prix = prix;
-        }
+        public string Nom { get; init; } = nom;
+        public decimal Prix { get; init; } = prix;
 
         public override string ToString()
         {
@@ -130,31 +119,26 @@ namespace Exercices.ExercicesHeritage
         }
      }
 
-    public class ProduitElectronique : Produit
+    public class ProduitElectronique(string nom, decimal prix, string marque, int garantie)
+        : Produit(nom, prix)
     {
-        public string Marque { get; set; }
-        public int Garantie { get; set; }
-
-        public ProduitElectronique(string nom, decimal prix, string marque, int garantie) : base(nom, prix)
-        {
-            Marque = marque;
-            Garantie = garantie;
-        }
+        public string Marque { get; set; } = marque;
+        public int Garantie { get; set; } = garantie;
     }
 
-    public class Stock
+    public class Stock(Dictionary<Produit, int> produits, Dictionary<ProduitElectronique, int> produitsElectroniques)
     {
-        public Dictionary<Produit, int> Produits {get; set;}
-        public Dictionary<ProduitElectronique, int> ProduitsElectroniques { get; set;}
+        public Dictionary<Produit, int> Produits {get; set;} = produits;
+        public Dictionary<ProduitElectronique, int> ProduitsElectroniques { get; set;} = produitsElectroniques;
 
-        public decimal getValue()
+        public decimal GetValue()
         {
             decimal valueProduits = Produits.Select(p => p.Key.Prix * p.Value).Sum();
             decimal valueProduitsElectroniques = ProduitsElectroniques.Select(p => p.Key.Prix * p.Value).Sum();
             return valueProduits + valueProduitsElectroniques;
         }
 
-        public void getStock()
+        public void GetStock()
         {
             var stockProduits = (Produits.Select(p => 
                 $"{p.Key.Nom} {p.Value} {p.Key.Prix * p.Value}"));
@@ -162,6 +146,15 @@ namespace Exercices.ExercicesHeritage
                 $"{p.Key.Nom} {p.Value} {p.Key.Prix * p.Value}"));
             foreach(var product in stockProduits) Console.WriteLine(product);
             foreach(var product in stockProduitsElectroniques) Console.WriteLine(product);
+        }
+
+        public Produit EncoderProduit()
+        {
+            Console.WriteLine("Entrer le nom : ");
+            string nom = Console.ReadLine() ?? "";
+            Console.WriteLine("Entrer le prix : ");
+            decimal prix = decimal.Parse(Console.ReadLine() ?? "");
+            return new Produit(nom, prix);
         }
     }
 }
