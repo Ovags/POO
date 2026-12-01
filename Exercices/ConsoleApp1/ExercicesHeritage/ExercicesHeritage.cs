@@ -153,5 +153,11 @@ namespace Exercices.ExercicesHeritage
             decimal valueProduitsElectroniques = ProduitsElectroniques.Select(p => p.Key.Prix * p.Value).Sum();
             return valueProduits + valueProduitsElectroniques;
         }
+
+        public List getStock()
+        {
+
+            return null;
+        }
     }
 }
