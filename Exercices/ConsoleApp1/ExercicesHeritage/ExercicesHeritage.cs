@@ -151,7 +151,7 @@ namespace Exercices.ExercicesHeritage
             decimal prix = decimal.Parse(Console.ReadLine() ?? "");
             
             Console.WriteLine("Votre produit est-il électronique ?(O/N)");
-            if (Console.ReadLine().ToUpper() != "O")
+            if (Console.ReadLine()!.ToUpper() != "O")
             {
                 Produit nouveauProduit = new Produit(nom, prix);
                 Produits.Add(nouveauProduit, 0);
@@ -201,7 +201,7 @@ namespace Exercices.ExercicesHeritage
             return listeProduits[choix];
         }
 
-        public Produit modifierPrix(decimal prix, Produit produit)
+        public Produit ModifierPrix(decimal prix, Produit produit)
         {
             Produit nouveauProduit =  new Produit(produit.Nom, prix);
             
@@ -210,6 +210,11 @@ namespace Exercices.ExercicesHeritage
             Produits.Remove(produit);
             
             return nouveauProduit;
+        }
+
+        public void ModifierQuantité(int quantite, Produit produit)
+        {
+            Produits[produit] =  quantite;
         }
     }
 }
