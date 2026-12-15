@@ -1,6 +1,7 @@
 ﻿//using ConsoleApp1.ExercicesDictionnaires;
 //using System.Diagnostics;
 //using Exercices.ExercicesClasses;
+using Exercices;
 
 //using Exercices.ExercicesClasses;
 //using Exercices.ExercicesClasses;
@@ -80,21 +81,69 @@ using Exercices.ExercicesHeritage;
 //Enseignant ah = new Enseignant("Hubert", "Adrien", "POO");
 //Console.WriteLine(ah);
 //Console.ReadLine();
-Produit p = new Produit("Bite", 69.99m);
-Produit p2 = new Produit("Couille", 35.99m);
-ProduitElectronique pe = new ProduitElectronique("Marco", 19.99m, "Marque", 24);
-Dictionary<Produit, int> Produits = new Dictionary<Produit, int>();
-Produits.Add(p, 10);
-Produits.Add(p2, 10);
-Dictionary<ProduitElectronique, int> ProduitsElectroniques = new Dictionary<ProduitElectronique, int>();
-Produits.Add(pe, 10);
-// Stock stock = new();
-// stock.Produits = Produits;
-// stock.ProduitsElectroniques = ProduitsElectroniques;
-// stock.getValue();
+// Produit p = new Produit("Bite", 69.99m);
+// Produit p2 = new Produit("Couille", 35.99m);
+// ProduitElectronique pe = new ProduitElectronique("Marco", 19.99m, "Marque", 24);
+// Dictionary<Produit, int> Produits = new Dictionary<Produit, int>();
+// Produits.Add(p, 10);
+// Produits.Add(p2, 10);
+// Dictionary<ProduitElectronique, int> ProduitsElectroniques = new Dictionary<ProduitElectronique, int>();
+// Produits.Add(pe, 10);
+// // Stock stock = new();
+// // stock.Produits = Produits;
+// // stock.ProduitsElectroniques = ProduitsElectroniques;
+// // stock.getValue();
+// // stock.GetStock();
+// Stock stock = new Stock(Produits);
+// Console.WriteLine(stock.SupprimerProduit());
 // stock.GetStock();
-Stock stock = new Stock(Produits);
-Console.WriteLine(stock.SupprimerProduit());
-stock.GetStock();
-// Console.WriteLine(stock.getValue());
-Console.ReadLine();
+// // Console.WriteLine(stock.getValue());
+// Console.ReadLine();
+List<Film> TestFilm()
+{
+    List<Film> films = new List<Film>();
+    films.Add(new Film("titre", 1969, 69, "categorie", 69));
+    films.Add(new Film("titre", 1970, 20, "categorie", 50));
+    films.Add(new Film("titre", 1990, 10, "categorie", 20));
+    
+    return films;
+}
+
+List<Serie> TestSerie()
+{
+    List<Serie> series = new List<Serie>();
+    series.Add(new Serie("titre", 1969, 69, "categorie", 6));
+    series.Add(new Serie("titre", 1970, 20, "categorie", 5));
+    series.Add(new Serie("titre", 1990, 10, "categorie", 2));
+    
+    return series;
+}
+
+List<Film> films = TestFilm();
+List<Serie> series = TestSerie();
+
+foreach (var film in films)
+{
+    Console.WriteLine(film.ToString());
+}
+
+foreach (var serie in series)
+{
+    Console.WriteLine(serie.ToString());
+}
+
+List<MediaLoue> liste;
+liste = new List<MediaLoue>();
+foreach (var film in films)
+{
+    liste.Add(film);
+}
+foreach (var serie in series)
+{
+    liste.Add(serie);
+}
+
+Catalogue catalogue = new Catalogue(liste);
+
+Console.WriteLine(catalogue.GetDureeMoyenneLocationFilm());
+catalogue.AfficherContenu();
