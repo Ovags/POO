@@ -162,18 +162,34 @@ using Exercices.ExercicesHeritage;
 // DescribeAnimal(new Cat());
 // DescribeAnimal(new Dog());
 
-List<IDrawable> list = new List<IDrawable>();
-list.Add(new Circle());
-list.Add(new Square());
-foreach (var item in list) item.Draw();
+// List<IDrawable> list = new List<IDrawable>();
+// list.Add(new Circle());
+// list.Add(new Square());
+// foreach (var item in list) item.Draw();
+//
+// void Notify(INotifier notifier , string message)
+// {
+//     notifier.SendNotification(message);
+// }
+//
+// EmailNotifier notifier = new EmailNotifier();
+// SMSNotifier notifier2 = new SMSNotifier();
+// String message = "Your order has been sent";
+// Notify(notifier, message);
+// Notify(notifier2, message);
 
-void Notify(INotifier notifier , string message)
+List<IEnvoyer> list = new List<IEnvoyer>();
+list.Add(new SMS());
+list.Add(new Email());
+list.Add(new Chat());
+
+foreach (IEnvoyer envoyer in list) envoyer.Envoyer("Squirt of lemon?");
+
+List<Entite> listeEntites = new List<Entite>();
+listeEntites.Add(new Joueur("Joueur"));
+listeEntites.Add(new Ennemi());
+listeEntites.Add(new Joueur("Joueur2"));
+foreach (var entite in listeEntites)
 {
-    notifier.SendNotification(message);
+    if (entite is ISauvegardable sauvegardable) sauvegardable.Sauvegarder();
 }
-
-EmailNotifier notifier = new EmailNotifier();
-SMSNotifier notifier2 = new SMSNotifier();
-String message = "Your order has been sent";
-Notify(notifier, message);
-Notify(notifier2, message);
