@@ -248,12 +248,14 @@ int suivantDansLaListe(List<Combattant> listeCombattants, int i)
     if (i == listeCombattants.Count - 1) return 0;
     return i + 1;
 }
+
 List<Combattant> listeCombattants = new();
 listeCombattants.Add(new Guerrier());
 listeCombattants.Add(new Mage());
 listeCombattants.Add(new Archer());
 listeCombattants.Add(new Voleur());
 int tour = 1;
+
 while (listeCombattants.Count(combattant => combattant.EstVivant) > 1)
 {
     for (int i = 0; i < listeCombattants.Count; i++)
@@ -280,5 +282,6 @@ while (listeCombattants.Count(combattant => combattant.EstVivant) > 1)
     
     tour++;
 }
+
 Combattant survivant = listeCombattants[0];
 Console.WriteLine($"Le grand gagnant est {survivant.Nom} à qui il reste {survivant.PointsDeVie} PV au tour {tour}");
