@@ -99,51 +99,81 @@ using Exercices.ExercicesHeritage;
 // stock.GetStock();
 // // Console.WriteLine(stock.getValue());
 // Console.ReadLine();
-List<Film> TestFilm()
+// List<Film> TestFilm()
+// {
+//     List<Film> films = new List<Film>();
+//     films.Add(new Film("titre", 1969, 69, "categorie", 69));
+//     films.Add(new Film("titre", 1970, 20, "categorie", 50));
+//     films.Add(new Film("titre", 1990, 10, "categorie", 20));
+//     
+//     return films;
+// }
+//
+// List<Serie> TestSerie()
+// {
+//     List<Serie> series = new List<Serie>();
+//     series.Add(new Serie("titre", 1969, 69, "categorie", 6));
+//     series.Add(new Serie("titre", 1970, 20, "categorie", 5));
+//     series.Add(new Serie("titre", 1990, 10, "categorie", 2));
+//     
+//     return series;
+// }
+//
+// List<Film> films = TestFilm();
+// List<Serie> series = TestSerie();
+//
+// foreach (var film in films)
+// {
+//     Console.WriteLine(film.ToString());
+// }
+//
+// foreach (var serie in series)
+// {
+//     Console.WriteLine(serie.ToString());
+// }
+//
+// List<MediaLoue> liste;
+// liste = new List<MediaLoue>();
+// foreach (var film in films)
+// {
+//     liste.Add(film);
+// }
+// foreach (var serie in series)
+// {
+//     liste.Add(serie);
+// }
+//
+// Catalogue catalogue = new Catalogue(liste);
+
+// Console.WriteLine(catalogue.GetDureeMoyenneLocationFilm());
+// catalogue.AfficherContenu();
+//
+// List<Vehicle> list = new List<Vehicle>();
+// list.Add(new Car());
+// list.Add(new MotorCycle());
+// list.Add(new Vehicle());
+// foreach (var vehicle in list) vehicle.StartEngine();
+
+// void DescribeAnimal(Animal animal)
+// {
+//     animal.MakeSound();
+// }
+//
+// DescribeAnimal(new Cat());
+// DescribeAnimal(new Dog());
+
+List<IDrawable> list = new List<IDrawable>();
+list.Add(new Circle());
+list.Add(new Square());
+foreach (var item in list) item.Draw();
+
+void Notify(INotifier notifier , string message)
 {
-    List<Film> films = new List<Film>();
-    films.Add(new Film("titre", 1969, 69, "categorie", 69));
-    films.Add(new Film("titre", 1970, 20, "categorie", 50));
-    films.Add(new Film("titre", 1990, 10, "categorie", 20));
-    
-    return films;
+    notifier.SendNotification(message);
 }
 
-List<Serie> TestSerie()
-{
-    List<Serie> series = new List<Serie>();
-    series.Add(new Serie("titre", 1969, 69, "categorie", 6));
-    series.Add(new Serie("titre", 1970, 20, "categorie", 5));
-    series.Add(new Serie("titre", 1990, 10, "categorie", 2));
-    
-    return series;
-}
-
-List<Film> films = TestFilm();
-List<Serie> series = TestSerie();
-
-foreach (var film in films)
-{
-    Console.WriteLine(film.ToString());
-}
-
-foreach (var serie in series)
-{
-    Console.WriteLine(serie.ToString());
-}
-
-List<MediaLoue> liste;
-liste = new List<MediaLoue>();
-foreach (var film in films)
-{
-    liste.Add(film);
-}
-foreach (var serie in series)
-{
-    liste.Add(serie);
-}
-
-Catalogue catalogue = new Catalogue(liste);
-
-Console.WriteLine(catalogue.GetDureeMoyenneLocationFilm());
-catalogue.AfficherContenu();
+EmailNotifier notifier = new EmailNotifier();
+SMSNotifier notifier2 = new SMSNotifier();
+String message = "Your order has been sent";
+Notify(notifier, message);
+Notify(notifier2, message);

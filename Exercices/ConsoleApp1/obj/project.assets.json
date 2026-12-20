@@ -8,19 +8,19 @@
     "net10.0": []
   },
   "packageFolders": {
-    "C:\\Users\\Gilles\\.nuget\\packages\\": {}
+    "C:\\Users\\Ovags\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Gilles\\RiderProjects\\POO\\Exercices\\ConsoleApp1\\Exercices.csproj",
+      "projectUniqueName": "C:\\Users\\Ovags\\RiderProjects\\POO\\Exercices\\ConsoleApp1\\Exercices.csproj",
       "projectName": "Exercices",
-      "projectPath": "C:\\Users\\Gilles\\RiderProjects\\POO\\Exercices\\ConsoleApp1\\Exercices.csproj",
-      "packagesPath": "C:\\Users\\Gilles\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Gilles\\RiderProjects\\POO\\Exercices\\ConsoleApp1\\obj\\",
+      "projectPath": "C:\\Users\\Ovags\\RiderProjects\\POO\\Exercices\\ConsoleApp1\\Exercices.csproj",
+      "packagesPath": "C:\\Users\\Ovags\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Ovags\\RiderProjects\\POO\\Exercices\\ConsoleApp1\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Gilles\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Ovags\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -69,7 +69,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",
