@@ -5,7 +5,7 @@ using Exercices;
 
 //using Exercices.ExercicesClasses;
 //using Exercices.ExercicesClasses;
-using Exercices.ExercicesHeritage;
+
 ///*Voiture voiture = new Voiture("Bentley", "Continental", 3);
 //voiture.Demarrer();*/
 
@@ -178,18 +178,107 @@ using Exercices.ExercicesHeritage;
 // Notify(notifier, message);
 // Notify(notifier2, message);
 
-List<IEnvoyer> list = new List<IEnvoyer>();
-list.Add(new SMS());
-list.Add(new Email());
-list.Add(new Chat());
+// List<IEnvoyer> list = new List<IEnvoyer>();
+// list.Add(new SMS());
+// list.Add(new Email());
+// list.Add(new Chat());
+//
+// foreach (IEnvoyer envoyer in list) envoyer.Envoyer("Squirt of lemon?");
+//
+// List<Entite> listeEntites = new List<Entite>();
+// listeEntites.Add(new Joueur("Joueur"));
+// listeEntites.Add(new Ennemi());
+// listeEntites.Add(new Joueur("Joueur2"));
+// foreach (var entite in listeEntites)
+// {
+//     if (entite is ISauvegardable sauvegardable) sauvegardable.Sauvegarder();
+// }
+//
+// List<Vehicule> flotte = new List<Vehicule>
+// {
+//     new Voiture("Peugeot 208", 2022, 45, 5),
+//     new Voiture("Renault Clio", 2021, 40, 5),
+//     new Camion("Volvo FH", 2020, 150, 15), // > 10t : passera à 180€/jour
+//     new Camion("Iveco Daily", 2023, 90, 5)
+// };
+//
+// double prixTotalJour = 0;
+//
+// foreach (Vehicule vehicule in flotte)
+// {
+//     Console.WriteLine(vehicule.Description());
+//     prixTotalJour += vehicule.PrixLocationJournalier;
+// }
+//
+// Console.WriteLine($"\nPrix total pour 3 jours : {prixTotalJour * 3:F2}€");
 
-foreach (IEnvoyer envoyer in list) envoyer.Envoyer("Squirt of lemon?");
 
-List<Entite> listeEntites = new List<Entite>();
-listeEntites.Add(new Joueur("Joueur"));
-listeEntites.Add(new Ennemi());
-listeEntites.Add(new Joueur("Joueur2"));
-foreach (var entite in listeEntites)
+
+// List<Forme> listeFormes = new();
+// listeFormes.Add(new Carre(4));
+// listeFormes.Add(new Cercle(5));
+// listeFormes.Add(new Rectangle(5, 4));
+//
+// foreach (var forme in listeFormes) Console.WriteLine(forme);
+//
+// double aireTotale = listeFormes.Sum(forme => forme.Aire());
+// Forme plusGrandeForme = listeFormes.OrderBy(forme => forme.Aire()).Last();
+// Console.WriteLine("Aire totale : " + aireTotale);
+// Console.WriteLine("Aire plus grande : " + plusGrandeForme);
+
+
+
+// List<Entité> listeEntités = new();
+// listeEntités.Add(new Tourelle(1000, 35));
+// listeEntités.Add(new Mur(2000));
+// listeEntités.Add(new Gobelin(50, 20));
+//
+// foreach (var entité in listeEntités)
+// {
+//     entité.SubirDegats(40);
+//     if (entité is IReparable reparable) reparable.Reparer(25);
+//     Console.WriteLine($"{entité.Nom} a encore {entité.PointsDeVie} PV");
+// }
+// Console.WriteLine(listeEntités.Sum(entité => entité is IAttaquant attaquant ? attaquant.Degats : 0));
+
+
+
+int suivantDansLaListe(List<Combattant> listeCombattants, int i)
 {
-    if (entite is ISauvegardable sauvegardable) sauvegardable.Sauvegarder();
+    if (i == listeCombattants.Count - 1) return 0;
+    return i + 1;
 }
+List<Combattant> listeCombattants = new();
+listeCombattants.Add(new Guerrier());
+listeCombattants.Add(new Mage());
+listeCombattants.Add(new Archer());
+listeCombattants.Add(new Voleur());
+int tour = 1;
+while (listeCombattants.Count(combattant => combattant.EstVivant) > 1)
+{
+    for (int i = 0; i < listeCombattants.Count; i++)
+    {
+        listeCombattants[suivantDansLaListe(listeCombattants, i)].
+            Encaisser(listeCombattants[i].CalculerDegats(tour));
+    }
+    
+    foreach (var combattant in listeCombattants.ToList())
+        if (!combattant.EstVivant)
+        {
+            listeCombattants.Remove(combattant);
+            Console.WriteLine($"{combattant.Nom} est mort");
+        }
+
+    Console.WriteLine($"Tour {tour}: {listeCombattants.Count(combattant => combattant.EstVivant)} survivent au tour");
+
+    foreach (var combattant in listeCombattants)
+    {
+        Console.WriteLine($"Il reste {combattant.PointsDeVie} PV à {combattant.Nom}");
+    }
+    
+    Console.WriteLine("");
+    
+    tour++;
+}
+Combattant survivant = listeCombattants[0];
+Console.WriteLine($"Le grand gagnant est {survivant.Nom} à qui il reste {survivant.PointsDeVie} PV au tour {tour}");
